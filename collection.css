@@ -634,3 +634,26 @@ dialog .concert-clip:hover { background:#111; }
     font-size: 4.6vw;
   }
 }
+
+/* Match the interactive hit area and highlight to the 7:10 cover artwork.
+   Keep the cover's original visual size and center within its former square. */
+.lighter {
+  --cover-slot: min(15vw, 225px);
+  width: calc(var(--cover-slot) * .7);
+  height: var(--cover-slot);
+  max-width: none;
+  aspect-ratio: 7 / 10;
+  right: calc(var(--cover-slot) * .15);
+}
+.lighter:is(:hover, :focus-visible) { outline-offset: 0; }
+@media (max-aspect-ratio: 4/5) {
+  .lighter { --cover-slot: min(23vw, 225px); }
+}
+@media (max-width: 650px) and (orientation: portrait) {
+  .flyer .lighter {
+    width: 21.7vw;
+    height: 31vw;
+    right: auto;
+    margin-right: 4.65vw;
+  }
+}
