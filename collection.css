@@ -1,0 +1,539 @@
+:root {
+  --cobalt: #153bff;
+  --acid: #ddff38;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cobalt); color: white; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+button {
+  background: none;
+  border: 0;
+  color: inherit;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+button:focus-visible, a:focus-visible { outline: 3px solid var(--acid); outline-offset: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Three lines of type across the middle of the flyer. */
+.flyer {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 49vw;
+  overflow: hidden;
+}
+.lineup {
+  position: absolute;
+  top: 48%;
+  left: 3.2%;
+  transform: translateY(-50%);
+  font-size: 5.85vw;
+  line-height: .96;
+}
+.row { display: flex; align-items: start; gap: .78em; }
+.row:nth-child(2) { gap: .34em; }
+.row button {
+  display: flex;
+  align-items: start;
+  letter-spacing: .35em;
+  white-space: pre;
+  text-align: left;
+}
+.row button b { font-weight: bold; }
+.strip {
+  display: inline-block;
+  margin-left: -.14em;
+  padding-left: .14em;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+sup {
+  font-size: .55em;
+  letter-spacing: .33em;
+  line-height: 1.07;
+  padding-left: .2em;
+  background-size: cover;
+  background-position: center;
+}
+.monkey {
+  background: linear-gradient(#16090060,#16090060), url(bag/photos/monchhichi.png) 67% 61.4% / 119% auto #dec7ab;
+  color: #00fff2;
+}
+.vinyl { background: linear-gradient(#13002154,#13002154), url(bag/photos/rochelle-jordan-cd.png) 72% 52% / 270% auto #eee; color: #ff94db; }
+.purse { background: url(bag/photos/telfar-eastpak.png) center 52% / 150%; color: #ffc25b; }
+.kel { background-image: linear-gradient(#20001a52,#20001a52), url(images/silhouette.png); background-position: 50% 24%; color: #ff68bf; }
+.live { background-image: url(images/venue.jpg); color: #fff56b; }
+.plus {
+  width: 1.05em;
+  height: .96em;
+  color: black;
+  text-align: center;
+}
+.tin {
+  color: #dbff39;
+  background-image: linear-gradient(#10002d40,#10002d40), url(images/tinashe-pic2.jpeg);
+  background-position: center 42%;
+}
+.smile { background-image: linear-gradient(#fff6,#fff6), url(images/smiles.jpg); background-size: 290%; background-position: center 87%; color:#200040; }
+.css { color: #55fffb; background: #14141c; }
+.row button:is(:hover,:focus-visible) { color: var(--cobalt); background: var(--acid); }
+.row button:is(:hover,:focus-visible) span, .row button:is(:hover,:focus-visible) sup { background: none; color: inherit; }
+
+/* Pieces of the projects pinned to the edges. */
+.scrap { position: absolute; background-repeat: no-repeat; }
+.scrap:hover { outline: 3px solid var(--acid); }
+.lighter {
+  right: 0;
+  top: 8%;
+  width: min(12vw,20svh);
+  aspect-ratio: 1;
+}
+.eyes {
+  bottom: 14%;
+  left: 0;
+  width: 15vw;
+  aspect-ratio: 2.26;
+  background: repeating-linear-gradient(transparent 0 2px,#1118 2px 3px), url(images/portrait.jpg) 49% 28% / 235%;
+  filter: grayscale(1) contrast(1.35);
+}
+.lips {
+  left: 66%;
+  bottom: 20%;
+  width: 6.2vw;
+  aspect-ratio: 2;
+}
+.squares { left: 24%; top: max(67%, calc(48% + 9.8vw)); display: grid; grid-template-columns: repeat(3,3.2vw); }
+.squares span { aspect-ratio: 1; background: url(images/kelela.png) center 20% / 180%; }
+.squares span:last-child { grid-column: 3; background: var(--acid); }
+footer {
+  display: flex;
+  position: absolute;
+  bottom: 2.8%;
+  width: 100%;
+  padding: 0 3.2%;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(1rem,1.94vw,3.5rem);
+  letter-spacing: -.045em;
+}
+footer img { height: .85em; vertical-align: baseline; }
+footer button { letter-spacing: inherit; text-decoration: underline; text-underline-offset: .16em; }
+footer button:hover { color:var(--acid); }
+
+/* The project window */
+dialog {
+  width: min(55rem, 92vw);
+  max-height: 89svh;
+  padding: 0;
+  border: 1px solid #111;
+  box-shadow: 6px 7px 0 #0008;
+  color: #111;
+  background: white;
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: #00196455; }
+.bar, .controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 .9rem;
+  gap: .8em;
+}
+.bar { position: sticky; top: 0; background: linear-gradient(white,#c5c5c5); border-bottom: 1px solid black; }
+.bar::before, .bar::after {
+  content: "";
+  background: repeating-linear-gradient(#555 0 1px, transparent 1px 3px);
+  flex: 1;
+  height: 13px;
+}
+#close { order: 2; font-size: 1.8rem; width: 2rem; height: 2.6rem; }
+article { padding: clamp(1rem,2.5vw,2rem); }
+article:not([hidden]) ~ article:not([hidden]) { border-top: 1px solid; }
+h2 { font-size: clamp(2.1rem,4.6vw,4.1rem); line-height: .94; font-weight: 400; letter-spacing: -.065em; margin: 0; }
+p { margin: .65rem 0 1.4rem; line-height: 1.18; font-size: clamp(1.125rem,1.65vw,1.5rem); letter-spacing: -.03em; }
+a, .controls button { color: #1236ed; text-decoration: underline; text-underline-offset: .16em; font-size: 1.12rem; }
+a:hover, dialog button:hover { background: var(--acid); color: black; }
+a:has(img):hover img { outline: 3px solid var(--cobalt); }
+article img { display: block; width: 100%; margin-bottom: .68rem; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.pair p { font-size: 1.05rem; margin-bottom: 0; }
+.photos { display: flex; }
+.photos img { width: 33.333%; object-fit: cover; }
+#kelela a + a { margin-left: 1rem; }
+.screen { max-height: 50svh; object-fit: contain; background: #111; }
+#bag .screen { background: white; }
+#smileys .screen { background: #eeefea; }
+.times { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; margin-top: 1rem; }
+.controls { border-top: 1px solid #111; background: #eee; }
+.controls button { min-height: 3rem; color: black; }
+
+@media (max-aspect-ratio: 4/5) {
+  .lineup { font-size: 5.95vw; top: 46%; }
+  .lighter { width: 19vw; top: 11%; }
+  .eyes { width: 25vw; bottom: 18%; }
+  .lips { width: 11vw; bottom: 26%; }
+  .squares { top: 58%; grid-template-columns: repeat(3,4.6vw); }
+  footer { display: grid; grid-template-columns: auto auto; row-gap: .65rem; font-size: 4.6vw; }
+  footer > :nth-child(even) { justify-self: end; }
+}
+@media (max-width: 650px) {
+  .pair { grid-template-columns: 1fr; }
+  #kelela a + a { display: block; margin: .8rem 0 0; }
+  .bar, .controls:not([hidden]) { padding: 0 .5rem; }
+}
+
+/* Career portfolio navigation, added to the original Interaction Lab flyer. */
+.site-nav { position: absolute; z-index: 3; top: 3.2%; left: 3.2%; display:flex; flex-wrap:wrap; gap: .75rem clamp(1rem, 2.4vw, 2.5rem); max-width: 78%; }
+.site-nav a { color:white; font-size: clamp(.85rem,1.27vw,1.2rem); font-weight:500; text-decoration:none; letter-spacing:-.025em; padding:.2em 0; }
+.site-nav a.active { border-bottom: 1px solid currentColor; }
+.site-nav a:hover, .site-nav a:focus-visible { color:var(--cobalt); background:var(--acid); }
+.panel-intro { padding:clamp(1rem,2.5vw,2rem); border-bottom:1px solid #111; }
+.panel-intro a { display:inline-block; padding:.65rem 1rem; border:1px solid var(--cobalt); text-decoration:none; }
+.info-panel h3 { font-size:1.55rem; letter-spacing:-.045em; margin:1.5rem 0 .4rem; }
+.lead { font-size:clamp(1.4rem,2.2vw,1.9rem); line-height:1.15; }
+.bio-list { border-top:1px solid black; margin:1.65rem 0; }
+.bio-list div { display:grid; grid-template-columns:1fr 2.2fr; gap:1rem; border-bottom:1px solid #bbb; padding:.8rem 0; }
+.bio-list dt { font-weight:bold; color:#153bff; }
+.bio-list dd { margin:0; line-height:1.35; }
+.media-grid a { display:block; text-decoration:none; }
+.media-grid img { aspect-ratio:1.35; object-fit:cover; }
+.media-grid strong { color:black; line-height:1.2; }
+.social-list a { display:flex; align-items:center; justify-content:space-between; gap:1rem; color:white; background:var(--cobalt); padding:1.2rem 1rem; text-decoration:none; border-bottom:1px solid white; }
+.social-list a strong { font-size:clamp(1.45rem,5vw,3rem); letter-spacing:-.07em; }
+.social-list a span { font-size:clamp(.8rem,2vw,1rem); overflow-wrap:anywhere; text-align:right; }
+.social-list a:hover { background:var(--acid); color:black; }
+.design-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.15rem; }
+.design-card { color:#111; text-decoration:none; display:block; }
+.design-card img { width:100%; aspect-ratio:1.3; object-fit:cover; margin:0 0 .55rem; background:#eee; }
+.design-card strong { display:block; line-height:1.15; font-size:1.2rem; letter-spacing:-.04em; }
+.design-card small { display:block; color:#666; margin:.3rem 0 .5rem; font-size:.9rem; }
+.case-study-gallery img { margin-bottom:1.2rem; border:1px solid #ccc; }
+.case-study-actions { margin:1.2rem 0 1.5rem; }
+@media (max-width:650px) {
+ .site-nav { max-width:94%; gap:.65rem 1rem; top:2.8%; }
+ .site-nav a { font-size:.87rem; }
+ .bio-list div { grid-template-columns:1fr; gap:.25rem; }
+ .design-grid { gap:.9rem; }
+ .design-card strong { font-size:1.03rem; }
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* Main navigation follows the original typographic collage composition. */
+.career-lineup{font-size:7.2vw;top:44%;left:3.2%;max-width:94%;}
+.career-lineup .row{gap:.62em}
+.career-lineup .row:nth-child(2){gap:.32em}
+.career-lineup .row button{letter-spacing:.24em}
+.work-one{background:linear-gradient(#1b092b42,#1b092b42),url(design-assets/obsesion-red-open-hq.webp) center 32% / 160%; color:#ff83de;}
+.work-two{background:linear-gradient(#16090040,#16090040),url(design-assets/concerts-book-mockup.jpg) center 45% / 135%;color:#edff43;}
+.media-type{background:linear-gradient(#1d002c57,#1d002c57),url(images/kelela.png) 50% 32% / 142%;color:#ff70d3;}
+.about-type{background:linear-gradient(#14051a38,#14051a38),url(bag/photos/rochelle-jordan-cd.png) 54% 54% / 170%;color:#ff8ddf;}
+.about-two{background:linear-gradient(#180d0c22,#180d0c22),url(bag/photos/monchhichi.png) 50% 30% / 147%;color:#00fff2;}
+.social-type{background:linear-gradient(#fff2,#fff2),url(images/smiles.jpg) center 70% / 240%;color:#210044;}
+.contact-type{background:linear-gradient(#25031854,#25031854),url(images/tinashe-pic2.jpeg) 58% 44% / 170%;color:#dfff39;}
+.lighter{background-image:url(design-assets/concerts-thumb.jpg);background-position:53% 50%;background-size:cover}
+@media(max-aspect-ratio:4/5){.career-lineup{font-size:7.05vw;top:43%}.career-lineup .row{gap:.48em}.career-lineup .row:nth-child(2){gap:.25em}.career-lineup .row button{letter-spacing:.18em;}.squares{top:59%}}
+.career-lineup .about-two{margin-left:.16em;padding-left:.12em}
+.lighter{background-size:195% auto;background-position:52% 52%}
+
+/* Art direction: a type-led poster, with deliberately overlapping artwork details. */
+.career-lineup { top:18%; transform:none; font-size:7.3vw; z-index:2; }
+.career-lineup .row:first-child { font-size:1.5em; }
+.career-lineup .row:first-child button { font-weight:650; letter-spacing:.12em; }
+.career-lineup .row button { font-weight:560; letter-spacing:.18em; }
+.career-lineup .row:nth-child(2) { margin-top:.015em; }
+.career-lineup .row:nth-child(3) { gap:.50em; }
+.career-lineup .work-one { background-position:42% 38%; }
+.career-lineup .work-two { background-position:52% 48%; }
+.lighter { z-index:4; top:8.5%; width:15vw; max-width:225px; }
+.eyes { bottom:15%; width:14.8vw; }
+.squares { top:auto; bottom:23%; left:25%; grid-template-columns:repeat(3,3.5vw); }
+.lips { bottom:18%; left:58%; width:7.5vw; z-index:4; }
+.featured-scrap { bottom:11.8%; right:5%; width:26vw; aspect-ratio:1.65; z-index:1; background:url(design-assets/b2b-thumb.jpg) center 48% / cover; box-shadow:7px 7px 0 #091352; }
+.featured-scrap span { position:absolute; right:0; bottom:0; color:var(--cobalt); background:var(--acid); font-size:clamp(.7rem,1.3vw,1rem); padding:.2em .45em; text-align:right; }
+.featured-scrap:hover span { background:white; }
+#portfolio-intro { padding:0; border-bottom:0; }
+.portfolio-banner{display:grid;grid-template-columns: 1.2fr 1fr;gap:.75rem 1.5rem;align-items:end;padding:clamp(1.2rem,3.4vw,2.5rem);background:var(--cobalt);color:white;}
+.portfolio-banner h2{font-weight:750;font-size:clamp(3.2rem,8.1vw,7rem);letter-spacing:-.09em;line-height:.83;grid-column:1/-1;}
+.portfolio-banner p{margin:0;line-height:1.2;font-size:clamp(1rem,1.75vw,1.4rem);}
+.portfolio-banner .archive-link { padding:.5rem .85rem;margin-left:auto;align-self:end;color:#111;background:var(--acid);border:0;font-weight:650;font-size:.98rem;text-decoration:none; }
+.portfolio-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px; background:#111; border-top:2px solid #111; }
+.portfolio-tile { display:flex; flex-direction:column; min-width:0; background:white; color:#111; text-decoration:none; }
+.portfolio-tile img{margin:0;width:100%;aspect-ratio:1.5;object-fit:cover;background:#eee;}
+.portfolio-tile > div { min-height:105px;padding:1rem;display:flex;flex-direction:column;justify-content:space-between;gap:.6rem; }
+.portfolio-tile h3 { margin:0;font-size:clamp(1.6rem,3.3vw,3.2rem);line-height:.94;letter-spacing:-.075em;overflow-wrap:anywhere; }
+.portfolio-tile span { font-size:.93rem;letter-spacing:-.02em; }
+.portfolio-tile.hot{background:#ff343c;color:#111}
+.portfolio-tile.cyan{background:#6ce7ff;color:#111}
+.portfolio-tile.acid{background:#ecff33;color:#111}
+.portfolio-tile.pink{background:#ff90c7;color:#111}
+.portfolio-tile.white{background:white;color:#111}
+.portfolio-tile.blue{background:var(--cobalt);color:white}
+.portfolio-tile:hover { background:#111;color:white; }
+.portfolio-tile:hover img { outline:none; }
+.portfolio-tile:hover h3{text-decoration:underline;text-underline-offset:.08em}
+.portfolio-tile:focus-visible{outline:4px solid var(--acid);outline-offset:-4px}
+@media(max-height:650px) and (min-aspect-ratio:4/5){.career-lineup{top:17%;font-size:6.8vw}.featured-scrap{bottom:11%;width:21vw}.eyes{width:12vw}}
+@media(max-aspect-ratio:4/5){
+ .career-lineup{top:28%;font-size:7.1vw}
+ .career-lineup .row:first-child{font-size:1.42em;}
+ .career-lineup .row button{letter-spacing:.15em}
+ .career-lineup .row:first-child button{letter-spacing:.11em}
+ .lighter{width:23vw;top:15%}
+ .featured-scrap{width:42vw;bottom:15%;right:4.5%;box-shadow:5px 5px 0 #091352}
+ .eyes{width:24vw;bottom:20%}
+ .squares{left:27%;bottom:35%;grid-template-columns:repeat(3,5.5vw)}
+ .lips{width:13vw;left:51%;bottom:29%}
+}
+@media(max-width:520px){
+ .portfolio-banner{grid-template-columns:1fr;padding:1.25rem}
+ .portfolio-banner .archive-link{margin:0;justify-self:start}
+ .portfolio-tile > div{padding:.8rem;min-height:98px}
+ .portfolio-tile h3{font-size:1.5rem}
+ .portfolio-tile span{font-size:.8rem}
+ .portfolio-tile img{aspect-ratio:1.18}
+}
+
+/* Portrait supplied by Joshua: part of the collage and the editorial bio. */
+.joshua-scrap { z-index:1; top:9%; right:20.5%; width:13.8vw; aspect-ratio:.80; background:url(images/joshua-portrait.jpg) center 36% / cover; }
+#about { padding:0 0 1.6rem; }
+.about-layout { display:grid; grid-template-columns: 42% 58%; background:#ff393e; color:#111; align-items:stretch; }
+.about-layout .about-portrait { width:100%; height:100%; max-height:580px; min-height:360px; object-fit:cover; object-position:50% 44%; margin:0; }
+.about-copy { padding:clamp(1.2rem,3vw,2rem); align-self:center; }
+.about-copy h2 { font-size:clamp(2.8rem,6.7vw,5.4rem); line-height:.86; font-weight:730; letter-spacing:-.08em; }
+.about-copy p { font-size:clamp(1rem,1.55vw,1.35rem); margin:.9rem 0 0; }
+.about-copy .lead { font-weight:550;font-size:clamp(1.15rem,2vw,1.55rem); }
+#about .about-education, #about .bio-list, #about > a { margin-left:clamp(1rem,2.5vw,2rem); margin-right:clamp(1rem,2.5vw,2rem); }
+#about .about-education { margin-top:1.35rem; }
+@media (max-height:650px) and (min-aspect-ratio:4/5) { .joshua-scrap{top:7%;width:11vw;right:20%} }
+@media (max-aspect-ratio:4/5) { .joshua-scrap{top:11%;right:31%;width:24vw;} }
+@media (max-width:640px) {
+ .about-layout{grid-template-columns:1fr}
+ .about-layout .about-portrait{max-height:55svh;min-height:0;aspect-ratio:1.15;object-position:50% 30%}
+ .about-copy{padding:1.25rem}
+}
+.about-portrait-frame { overflow:hidden; position:relative; min-height:420px; }
+.about-layout .about-portrait-frame .about-portrait { position:absolute; inset:0; width:100%; height:100%; max-height:none; min-height:0; aspect-ratio:auto; object-fit:cover; object-position:50% 33%; transform:scale(1.48); transform-origin:50% 34%; }
+@media(max-width:640px) {
+  .about-portrait-frame { min-height:0; aspect-ratio:1.12; }
+  .about-layout .about-portrait-frame .about-portrait { object-position:50% 32%; transform:scale(1.25); transform-origin:50% 32%; }
+}
+
+/* Curated work: the featured projects are first, with remaining selected work below. */
+.gallery-heading { margin:0; padding:.65rem 1.05rem; background:#111; color:white; font-weight:550; font-size:clamp(1.15rem,2vw,1.7rem); letter-spacing:-.035em; }
+.featured-heading { background:var(--acid); color:#111; }
+.featured-grid .portfolio-tile img { aspect-ratio:1.26; object-fit:contain; background:inherit; }
+.featured-grid .portfolio-tile.tall img { background:#05acd4; }
+.selected-grid .portfolio-tile.tall img { object-fit:contain; background:#111; }
+.featured-grid .portfolio-tile > div { min-height:120px; }
+.featured-grid .portfolio-tile h3 { font-size:clamp(1.7rem,3.4vw,3.2rem); }
+.social-type { background:linear-gradient(#15072477,#15072477),url(design-assets/b2b-poster-mockup-trimmed.jpg) center 43% / 100%; color:#ff9ce6; }
+.plus { background:#dfff39; color:#111; }
+.lips { background:url(design-assets/sza-thumb.jpg) 43% 38% / 220%; }
+.squares span { background:url(design-assets/manifesto-thumb-hq.png) 25% 30% / 200%; }
+.featured-scrap { background:url(design-assets/bulgari-thumb.jpg) center 45% / cover; }
+@media(max-width:520px) { .featured-grid .portfolio-tile > div { min-height:100px; } .featured-grid .portfolio-tile h3 { font-size:1.45rem; } }
+
+.case-hero-original { display:block; margin-bottom:1.4rem; font-size:1rem; }
+.case-hero-original img { max-height:72svh; object-fit:contain; background:#f2f2f2; }
+
+/* SZA is the homepage focal artwork, while the graduation triptych spans both gallery columns. */
+.featured-scrap { background:url(design-assets/sza-original-hq.jpg) center 40% / cover; aspect-ratio:1.44; }
+.lips { background:url(design-assets/bulgari-thumb.jpg) 18% 40% / 270%; }
+.portfolio-tile.wide, .design-card.wide { grid-column:1/-1; }
+.portfolio-tile.wide img, .design-card.wide img { aspect-ratio:2.69; object-fit:contain; background:#000; }
+
+/* Editorial media landing, with actual individual clip links. */
+#media {padding:0;}
+.media-banner {display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:1rem;background:#ff393e;color:#111;padding:clamp(1.2rem,3vw,2.4rem);}
+.media-banner h2{grid-column:1/-1;font-size:clamp(3rem,8vw,7rem);font-weight:750;letter-spacing:-.08em;line-height:.83}
+.media-banner p{margin:1rem 0 0;font-size:clamp(1.1rem,2vw,1.4rem);max-width:24rem}
+.media-banner a{background:#111;color:#fff;padding:.6em .8em;text-decoration:none;font-size:.95rem;white-space:nowrap;}
+#media .gallery-heading{margin:0;font-size:clamp(1.15rem,2vw,1.7rem);letter-spacing:-.035em}
+.clip-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:#111;border-top:2px solid #111;border-bottom:2px solid #111}
+.clip-card{display:flex;flex-direction:column;align-items:stretch;min-width:0;position:relative;overflow:hidden;color:#111;text-decoration:none;gap:0}
+.clip-thumbnail{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;object-position:center;background:#111}
+.clip-cyan .clip-thumbnail{object-position:55% center}
+.clip-label{display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:.5rem;padding:clamp(.65rem,1.2vw,1rem)}
+.clip-card strong{font-size:clamp(1.08rem,2.2vw,1.75rem);font-weight:730;line-height:1;letter-spacing:-.055em;display:block;overflow-wrap:anywhere}
+.clip-card .clip-label span{display:block;font-size:.82rem;letter-spacing:-.025em}
+.clip-red{background:#ff393e}
+.clip-cyan{background:#6ce7ff}
+.clip-acid{background:#ddff38}
+.clip-pink{background:#ff90c7}
+.clip-card:hover{background:#111;color:#fff;}
+.clip-card:focus-visible{outline:4px solid #fff;outline-offset:-4px}
+.media-details{padding:clamp(1rem,2.5vw,2rem);}
+.media-details h3{margin-top:0;}
+.media-links{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem}
+@media(max-width:700px){.clip-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.clip-card strong{font-size:clamp(1.15rem,3.6vw,1.65rem)}}
+@media(max-width:520px){.media-banner{grid-template-columns:1fr;gap:.65rem}.media-banner a{justify-self:start}}
+
+
+
+/* Homepage collage — artwork rectangles and a changing pixel accent. */
+.lighter { background: #e64597 url(design-assets/concerts-front-cover.jpg) center / contain no-repeat; }
+.eyes { background: url(design-assets/sza-original-hq.jpg) center 40% / cover; filter:none; aspect-ratio:1.65; }
+.featured-scrap { background: #111 url(images/tinashe-popstar-thumbnail.jpg) center / contain no-repeat; aspect-ratio:1.46; }
+.squares span, .squares span:nth-child(2), .squares span:last-child {
+  background: #ed81ee;
+  animation: pixel-colors 12s steps(1,end) infinite;
+}
+.squares span:nth-child(2) { background: #04e8ec; animation-delay:-4s; }
+.squares span:last-child { background: var(--acid); animation-delay:-8s; }
+@keyframes pixel-colors {
+  0% { background-color:#ed81ee; }
+  25% { background-color:#04e8ec; }
+  50% { background-color:#f94e39; }
+  75% { background-color:#ddff38; }
+}
+@media (prefers-reduced-motion:reduce) { .squares span, .squares span:nth-child(2), .squares span:last-child { animation:none; } }
+.case-group { margin:2rem 0; }
+.case-group h3 { font-size:clamp(1.45rem,3vw,2rem); letter-spacing:-.05em; margin:0 0 .9rem; border-bottom:1px solid #111; padding-bottom:.45rem; }
+.case-group-grid { display:grid; gap:1.4rem .9rem; align-items:start; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.case-group-grid.three {grid-template-columns:repeat(3,minmax(0,1fr))}
+.case-group-grid.one {grid-template-columns:minmax(0,1fr)}
+.case-group-grid figure{min-width:0;margin:0}
+.case-group-grid a{display:block;background:#f1f1f1}
+.case-group-grid img{display:block;width:100%;height:auto;object-fit:contain;margin:0}
+.case-group-grid figcaption{font-size:.9rem;line-height:1.25;margin-top:.45rem}
+.case-group-grid.two:not(.covers) figure:last-child:nth-child(odd){grid-column:1/-1}
+.case-group-grid.two:not(.covers) figure:last-child:nth-child(odd) img{max-height:64svh}
+@media(max-width:600px){.case-group-grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.case-group-grid:not(.covers){grid-template-columns:1fr}}
+
+#socials .social-list, #contact .social-list { margin-top:1.4rem; }
+.contact-list a { justify-content:flex-start; }
+.contact-list a span { font-size:clamp(1.05rem,3.1vw,2.3rem); letter-spacing:-.04em; text-align:left; }
+
+/* Keep every letter and the entire poster composition visible. */
+.featured-scrap span { top:100%; bottom:auto; }
+.portfolio-grid .portfolio-tile[href="#tinashe"] img { object-fit:contain; background:#111; }
+
+/* Allow clicks through empty collage navigation space to the artwork behind it.
+   The actual text buttons and links remain fully interactive. */
+.career-lineup, .career-lineup .row, .site-nav { pointer-events: none; }
+.career-lineup .row button, .site-nav a { pointer-events: auto; }
+.joshua-scrap { cursor: pointer; touch-action: manipulation; }
+
+/* Preserve the original cover proportions and full-width concert book spreads. */
+.design-card[href="#case/concerts"] img { object-fit:contain; background:#ecff33; }
+.book-pdf-link { display:inline-block; background:var(--cobalt); color:#fff; font-weight:600; padding:.8rem 1rem; text-decoration:none; }
+.book-pdf-link:hover, .book-pdf-link:focus-visible { background:var(--acid); color:#111; }
+
+/* Use the artwork's actual proportions rather than padding its edges. */
+.portfolio-tile[href="#case/bulgari"] img, .design-card[href="#case/bulgari"] img {
+  aspect-ratio:auto; height:auto; object-fit:contain; background:transparent; flex-shrink:0;
+}
+.portfolio-tile[href="#case/bulgari"] > div { flex:1; }
+.case-hero-original[href="design-assets/bulgari-kiss-me-original.jpg"] img {
+  max-height:none; height:auto; background:transparent;
+}
+
+/* Preserve the upright landscape Electronic Music cover in the archive. */
+.design-card[href="#case/electronic"] img { object-fit:contain; background:#111; }
+
+/* Live concert filmstrip — original portrait compositions with sound on demand. */
+dialog.media-mode { width:min(74rem,94vw); }
+dialog.media-mode .bar { z-index:5; }
+.concert-showcase { background:#111; color:#fff; }
+.concert-heading { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.4rem 1.4rem; background:#ddff38; color:#111; padding:clamp(.8rem,2vw,1.4rem); border-block:2px solid #111; }
+#media .concert-heading h3 { font-size:clamp(1.4rem,2.5vw,2.15rem); line-height:1; letter-spacing:-.045em; font-weight:730; margin:0; }
+#media .concert-heading p { font-size:1rem; letter-spacing:-.025em; line-height:1.25; margin:0; }
+.concert-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:2px; }
+.concert-clip { display:block; position:relative; min-width:0; width:100%; aspect-ratio:9/16; background:#111; overflow:hidden; isolation:isolate; cursor:pointer; }
+.concert-clip video { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+dialog .concert-clip:hover { background:#111; }
+.concert-clip:is(:hover,:focus-visible,[aria-pressed="true"])::after { content:""; position:absolute; inset:0; border:3px solid #ddff38; pointer-events:none; z-index:1; }
+.concert-clip:focus-visible { outline:none; }
+.concert-sound { display:none; position:absolute; right:.4rem; bottom:.4rem; z-index:2; background:#ddff38; color:#111; padding:.32rem .45rem; font-size:.7rem; font-weight:750; line-height:1; letter-spacing:.01em; text-transform:uppercase; pointer-events:none; }
+.concert-sound:not(:empty) { display:block; }
+@media(max-width:950px) { .concert-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+@media(max-width:660px) { .concert-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:440px) { .concert-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+/* Show the B2B mockup, concert cover and Manifesto poster in their natural proportions. */
+.portfolio-tile[href="#case/b2b"] img,
+.design-card[href="#case/b2b"] img,
+.portfolio-tile[href="#case/manifesto"] img,
+.design-card[href="#case/manifesto"] img,
+.portfolio-tile[href="#case/concerts"] img,
+.design-card[href="#case/concerts"] img {
+  aspect-ratio:auto;
+  height:auto;
+  object-fit:contain;
+  background:transparent;
+  flex-shrink:0;
+}
+.portfolio-tile[href="#case/b2b"] > div,
+.portfolio-tile[href="#case/manifesto"] > div,
+.portfolio-tile[href="#case/concerts"] > div,
+.portfolio-tile[href="#tinashe"] > div { flex:1; }
+.case-hero-original[href="design-assets/b2b-poster-mockup-trimmed.jpg"] img {
+  max-height:none;
+  height:auto;
+  background:transparent;
+}
+.case-hero-original[href="design-assets/manifesto-original-hq.png"],
+.case-hero-original[href="design-assets/concerts-book-mockup.jpg"] {
+  width:fit-content;
+  max-width:100%;
+  margin-inline:auto;
+}
+.case-hero-original[href="design-assets/manifesto-original-hq.png"] img,
+.case-hero-original[href="design-assets/concerts-book-mockup.jpg"] img {
+  display:block;
+  width:auto;
+  max-width:100%;
+  height:auto;
+  max-height:72svh;
+  margin-inline:auto;
+  background:transparent;
+}
+
+/* Match the Tinashe card to the hot pink in the original poster thumbnail. */
+.portfolio-tile[href="#tinashe"] { background:#ff39aa; color:#111; }
+.portfolio-grid .portfolio-tile[href="#tinashe"] img { background:inherit; }
+.portfolio-tile[href="#tinashe"]:hover { background:#111; color:white; }
+
+
+/* Justified editorial rows: the original image ratio sets its column width.
+   Consistent padding, top and bottom image edges, and aligned captions. */
+.portfolio-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.portfolio-row {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+}
+.portfolio-grid .portfolio-row .portfolio-tile {
+  flex: var(--art-ratio, 1) 1 0px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(.55rem, 1.4vw, 1rem);
+  border: 0;
+}
+.portfolio-grid .portfolio-row .portfolio-tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  flex: none;
+  margin: 0;
+  background: transparent;
+}
+.portfolio-grid .portfolio-row .portfolio-tile > div {
+  flex: 1 0 auto;
+  min-height: 115px;
+}
+@media (max-width: 650px) {
+  .portfolio-row { flex-direction: column; }
+  .portfolio-grid .portfolio-row .portfolio-tile { flex: auto; }
+  .portfolio-grid .portfolio-row .portfolio-tile > div { min-height: 96px; }
+}

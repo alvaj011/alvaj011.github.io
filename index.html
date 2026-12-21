@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153bff">
+  <title>Joshua Alvarez — Creative Portfolio</title>
+  <meta name="description" content="Joshua Alvarez — music, design, media, and interactive experiences.">
+  <link rel="icon" href="images/tinashe-star-logo-yellow.svg">
+  <link rel="stylesheet" href="collection.css?v=aligned-portfolio-3">
+  <script src="projects.js?v=aligned-portfolio-3" defer></script>
+  <script src="concert-gallery.js?v=1" defer></script>
+  <script src="collection.js?v=aligned-portfolio-3" defer></script>
+</head>
+<body>
+  <main class="flyer">
+    <h1 class="sr-only">Joshua Alvarez — Creative Portfolio</h1>
+    <nav class="site-nav" aria-label="Portfolio navigation">
+      <a href="#home" class="active" data-nav="home">Home</a>
+      <a href="#portfolio" data-nav="portfolio">Portfolio</a>
+      <a href="#media" data-nav="media">Media</a>
+      <a href="#about" data-nav="about">About me</a>
+      <a href="#socials" data-nav="socials">Socials</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+
+    <!-- The original collage typography now serves as the main navigation. -->
+    <nav class="lineup career-lineup" aria-label="Explore my portfolio">
+      <div class="row">
+        <button data-project="portfolio" aria-label="Portfolio"><b>P</b><span class="strip work-one">ort</span><span class="strip work-two">folio</span></button>
+      </div>
+      <div class="row">
+        <button data-project="media" aria-label="Media"><b>M</b><span class="strip media-type">edia</span></button>
+        <span class="plus" aria-hidden="true">+</span>
+        <button data-project="about" aria-label="About me"><b>A</b><span class="strip about-type">bout</span> <span class="strip about-two">me</span></button>
+      </div>
+      <div class="row">
+        <button data-project="socials" aria-label="Socials"><b>S</b><span class="strip social-type">ocials</span></button>
+        <button data-project="contact" aria-label="Contact"><b>C</b><span class="strip contact-type">ontact</span></button>
+      </div>
+    </nav>
+
+    <button class="scrap joshua-scrap" type="button" data-project="about" aria-label="About Joshua Alvarez" aria-haspopup="dialog"></button>
+    <button class="scrap lighter" data-project="case/concerts" aria-label="Explore Concerts I Have Been To"></button>
+    <button class="scrap eyes" data-project="case/avatara" aria-label="Explore SZA — Hit Different illustration"></button>
+    <button class="scrap featured-scrap" data-project="tinashe" aria-label="Explore Tinashe interactive poster"><span>Tinashe — Interactive Poster</span></button>
+
+    <footer>
+      <span>Joshua <img src="images/tinashe-star-logo-yellow.svg" alt=""> Alvarez</span>
+      <span>Creative Portfolio</span>
+      <span>New York, NY</span>
+      <button data-project="all">All projects +</button>
+    </footer>
+  </main>
+
+  <!-- A single window can show one piece or the entire collection. -->
+  <dialog aria-labelledby="window-title">
+    <div class="bar">
+      <span id="window-title">Joshua Alvarez</span>
+      <button id="close" aria-label="Close project window" autofocus>×</button>
+    </div>
+    <div class="work">
+      <section id="portfolio-intro" class="panel-intro" hidden>
+        <div class="portfolio-banner">
+          <h2>Portfolio.</h2>
+          <p>Selected interactive and visual work at the intersection of music, design and culture.</p>
+          <a href="#design" class="archive-link">Design archive</a>
+        </div>
+        <h3 class="gallery-heading featured-heading">Featured work</h3>
+        <div id="featured-grid" class="portfolio-grid featured-grid"></div>
+        <h3 class="gallery-heading">Selected work</h3>
+        <div id="selected-grid" class="portfolio-grid selected-grid"></div>
+      </section>
+      <article id="bag" data-work hidden>
+        <h2>What’s in My Bag?</h2>
+        <p>I turned the 13 things I carry between Yonkers and Parsons into a self-portrait you can click through.</p>
+        <a href="bag/index.html" target="_blank" rel="noopener">
+          <img class="screen" src="images/bag-remix.jpg" alt="My Monchhichi and the rest of my bag scattered across the New York skyline">
+          Open the interactive poster
+        </a>
+      </article>
+      <article id="tinashe" data-work hidden>
+        <h2>Interactive Poster</h2>
+        <p>I used the seven letters in Tinashe’s name as a tour schedule. Open the N and you get my stop, New York.</p>
+        <a href="https://alvaj011.github.io/tinashe-interactive-poster/" target="_blank" rel="noopener">
+          <img class="screen" src="images/tinashe-popstar-thumbnail.jpg" alt="Full Tinashe interactive poster with all seven letter tiles closed">
+          Open the poster
+        </a>
+      </article>
+      <article id="about" class="info-panel" hidden>
+        <div class="about-layout">
+          <div class="about-portrait-frame"><img class="about-portrait" src="images/joshua-about.jpg" alt="Joshua Alvarez in a black leather jacket and Yankees cap at a restaurant"></div>
+          <div class="about-copy">
+            <h2>About me.</h2>
+            <p class="lead">Hi, I'm Joshua Alvarez! I'm a New York-based multidisciplinary creative working at the intersection of music, design, and digital culture.</p>
+            <p>Growing up in the Bronx, music has always been a major part of my life. What started as going to concerts, making illustrations and documenting live music turned into a passion for creative direction, editorial design, artist branding and digital storytelling.</p>
+          </div>
+        </div>
+        <p class="about-education">My creative journey began at the High School of Art &amp; Design in Manhattan, where I developed my foundation in illustration, graphic design, and visual storytelling. I went on to earn my AAS in Communication Design from FIT and am currently pursuing my BFA in Communication Design at Parsons School of Design.</p>
+        <dl class="bio-list">
+          <div><dt>Education</dt><dd>Parsons School of Design · BFA Communication Design (2028)<br>Fashion Institute of Technology · AAS Communication Design (2026)</dd></div>
+          <div><dt>Creative interests</dt><dd>Creative direction, music, visual identity, social media and editorial design</dd></div>
+          <div><dt>Experience</dt><dd>Independent content creation and design · Lino Press NY · LaQuan Smith LLC</dd></div>
+        </dl>
+        <a href="mailto:joshualvarezd@gmail.com">Get in touch</a>
+      </article>
+      <article id="media" class="info-panel" hidden>
+        <header class="media-banner">
+          <h2>Media.</h2>
+          <p>Live music, artist edits and short-form content.</p>
+          <a href="https://www.tiktok.com/@jiwoovie" target="_blank" rel="noopener">TikTok @jiwoovie</a>
+        </header>
+        <section class="concert-showcase" aria-labelledby="concert-title">
+          <div class="concert-heading">
+            <h3 id="concert-title">Live music &amp; videography</h3>
+            <p>Filmed by me. Hover or tap a clip for sound.</p>
+          </div>
+          <div id="concert-grid" class="concert-grid">
+            <button class="concert-clip" type="button" aria-label="Sound for concert video 1" aria-pressed="false">
+              <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback poster="concert-video/IMG_8719.jpg" data-src="concert-video/IMG_8719.mp4" aria-hidden="true"></video>
+              <span class="concert-sound" aria-hidden="true"></span>
+            </button>
+            <button class="concert-clip" type="button" aria-label="Sound for concert video 2" aria-pressed="false">
+              <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback poster="concert-video/IMG_7945-user-edit.jpg" data-src="concert-video/IMG_7945-user-edit.mp4" aria-hidden="true"></video>
+              <span class="concert-sound" aria-hidden="true"></span>
+            </button>
+            <button class="concert-clip" type="button" aria-label="Sound for concert video 3" aria-pressed="false">
+              <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback poster="concert-video/IMG_2314.jpg" data-src="concert-video/IMG_2314.mp4" aria-hidden="true"></video>
+              <span class="concert-sound" aria-hidden="true"></span>
+            </button>
+            <button class="concert-clip" type="button" aria-label="Sound for concert video 4" aria-pressed="false">
+              <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback poster="concert-video/IMG_4246-user-edit.jpg" data-src="concert-video/IMG_4246-user-edit.mp4" aria-hidden="true"></video>
+              <span class="concert-sound" aria-hidden="true"></span>
+            </button>
+            <button class="concert-clip" type="button" aria-label="Sound for concert video 5" aria-pressed="false">
+              <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback poster="concert-video/IMG_7771.jpg" data-src="concert-video/IMG_7771.mp4" aria-hidden="true"></video>
+              <span class="concert-sound" aria-hidden="true"></span>
+            </button>
+            <button class="concert-clip" type="button" aria-label="Sound for concert video 6" aria-pressed="false">
+              <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback poster="concert-video/IMG_6117-user-edit.jpg" data-src="concert-video/IMG_6117-user-edit.mp4" aria-hidden="true"></video>
+              <span class="concert-sound" aria-hidden="true"></span>
+            </button>
+            <button class="concert-clip" type="button" aria-label="Sound for concert video 7" aria-pressed="false">
+              <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback poster="concert-video/IMG_7387-user-edit.jpg" data-src="concert-video/IMG_7387-user-edit.mp4" aria-hidden="true"></video>
+              <span class="concert-sound" aria-hidden="true"></span>
+            </button>
+            <button class="concert-clip" type="button" aria-label="Sound for concert video 8" aria-pressed="false">
+              <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback poster="concert-video/IMG_8352.jpg" data-src="concert-video/IMG_8352.mp4" aria-hidden="true"></video>
+              <span class="concert-sound" aria-hidden="true"></span>
+            </button>
+            <button class="concert-clip" type="button" aria-label="Sound for concert video 9" aria-pressed="false">
+              <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback poster="concert-video/IMG_8704-user-edit.jpg" data-src="concert-video/IMG_8704-user-edit.mp4" aria-hidden="true"></video>
+              <span class="concert-sound" aria-hidden="true"></span>
+            </button>
+            <button class="concert-clip" type="button" aria-label="Sound for concert video 10" aria-pressed="false">
+              <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback poster="concert-video/IMG_0216.jpg" data-src="concert-video/IMG_0216.mp4" aria-hidden="true"></video>
+              <span class="concert-sound" aria-hidden="true"></span>
+            </button>
+            <button class="concert-clip" type="button" aria-label="Sound for concert video 11" aria-pressed="false">
+              <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback poster="concert-video/IMG_8520-user-edit.jpg" data-src="concert-video/IMG_8520-user-edit.mp4" aria-hidden="true"></video>
+              <span class="concert-sound" aria-hidden="true"></span>
+            </button>
+            <button class="concert-clip" type="button" aria-label="Sound for concert video 12" aria-pressed="false">
+              <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback poster="concert-video/IMG_0413.jpg" data-src="concert-video/IMG_0413.mp4" aria-hidden="true"></video>
+              <span class="concert-sound" aria-hidden="true"></span>
+            </button>
+          </div>
+        </section>
+        <h3 class="gallery-heading featured-heading">Selected TikToks</h3>
+        <div class="clip-grid" id="clip-grid">
+          <a class="clip-card clip-red" href="https://www.tiktok.com/t/ZPFyRYgqM/" target="_blank" rel="noopener"><img class="clip-thumbnail" src="images/tiktok-fka-twigs.jpeg" alt="" loading="lazy" decoding="async"><div class="clip-label"><strong>FKA twigs</strong><span>Watch on TikTok</span></div></a>
+          <a class="clip-card clip-cyan" href="https://www.tiktok.com/t/ZPFyRNddM/" target="_blank" rel="noopener"><img class="clip-thumbnail" src="images/tiktok-wicked-premiere.jpeg" alt="" loading="lazy" decoding="async"><div class="clip-label"><strong>Wicked Premiere</strong><span>Watch on TikTok</span></div></a>
+          <a class="clip-card clip-acid" href="https://www.tiktok.com/t/ZPFyRkqM6/" target="_blank" rel="noopener"><img class="clip-thumbnail" src="images/tiktok-addison-rae.jpeg" alt="" loading="lazy" decoding="async"><div class="clip-label"><strong>Addison Rae</strong><span>Watch on TikTok</span></div></a>
+          <a class="clip-card clip-pink" href="https://www.tiktok.com/t/ZPFyRkU2q/" target="_blank" rel="noopener"><img class="clip-thumbnail" src="images/tiktok-azealia-banks-v2.jpeg" alt="" loading="lazy" decoding="async"><div class="clip-label"><strong>Azealia Banks</strong><span>Watch on TikTok</span></div></a>
+        </div>
+        <div class="media-details">
+          <h3>Artist interactions</h3>
+          <p>My independent content has received likes, replies and story reposts from Tinashe, Essosa, Say Now and Chxrry, as well as positive feedback from FKA twigs' team.</p>
+          <div class="media-links">
+            <a href="https://www.tiktok.com/@jiwoovie" target="_blank" rel="noopener">More on TikTok</a>
+            <a href="https://www.instagram.com/joshuooa/" target="_blank" rel="noopener">More on Instagram</a>
+            <a href="#case/concerts">My concert publication</a>
+          </div>
+        </div>
+      </article>
+      <article id="socials" class="info-panel" hidden>
+        <h2>Socials</h2>
+        <div class="social-list">
+          <a href="https://www.instagram.com/joshuooa/" target="_blank" rel="noopener"><strong>Instagram</strong><span>@joshuooa</span></a>
+          <a href="https://www.tiktok.com/@jiwoovie" target="_blank" rel="noopener"><strong>TikTok</strong><span>@jiwoovie</span></a>
+        </div>
+      </article>
+      <article id="contact" class="info-panel" hidden>
+        <h2>Contact</h2>
+        <div class="social-list contact-list">
+          <a href="mailto:joshualvarezd@gmail.com"><span>joshualvarezd@gmail.com</span></a>
+        </div>
+      </article>
+      <article id="design" class="info-panel" hidden>
+        <h2>Design archive</h2>
+        <p>A growing collection of my work in editorial, identity, music-related design, typography and illustration.</p>
+        <div id="design-grid" class="design-grid"></div>
+        <p><a href="#portfolio">Back to interactive work</a></p>
+      </article>
+      <article id="case-study" class="info-panel" hidden></article>
+    </div>
+    <div class="controls">
+      <button data-project="all">All projects</button>
+      <button id="next">Next interactive project</button>
+    </div>
+  </dialog>
+</body>
+</html>
