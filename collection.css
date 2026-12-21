@@ -379,7 +379,7 @@ article img { display: block; width: 100%; margin-bottom: .68rem; }
 
 
 /* Homepage collage — artwork rectangles and a changing pixel accent. */
-.lighter { background: #e64597 url(design-assets/concerts-front-cover.jpg) center / contain no-repeat; }
+.lighter { background: transparent url(design-assets/concerts-front-cover.jpg) center / contain no-repeat; }
 .eyes { background: url(design-assets/sza-original-hq.jpg) center 40% / cover; filter:none; aspect-ratio:1.65; }
 .featured-scrap { background: #111 url(images/tinashe-popstar-thumbnail.jpg) center / contain no-repeat; aspect-ratio:1.46; }
 .squares span, .squares span:nth-child(2), .squares span:last-child {
