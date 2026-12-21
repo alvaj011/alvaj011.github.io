@@ -1,0 +1,12 @@
+Credits
+Object photos and original project  https://alvaj011.github.io/whats-in-my-bag/
+NYC backdrop via Museum of Fine Arts, Boston
+https://www.mfa.org/event/travel-opportunity-new-york-city-0
+https://d1nn9x4fgzyvn4.cloudfront.net/2019-06/aerial-architecture-blue-sky-466685_4x3.jpg
+Dancing baby GIF, creator unverified
+https://i.pinimg.com/originals/48/a7/6b/48a76bca22863c3c88444dfaed765ed0.gif
+Check permission for the city image and GIF or substitute your own before public use.
+Microsoft Fluent Emoji (MIT, see stickers/LICENSE)
+https://github.com/microsoft/fluentui-emoji
+Roboto Condensed (SIL Open Font License, see OFL.txt)
+https://github.com/google/fonts/tree/main/ofl/robotocondensed

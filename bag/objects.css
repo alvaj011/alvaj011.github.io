@@ -1,0 +1,43 @@
+/* Coordinates in the collage use percentages so they scale together. */
+.s1 { left: 22.6%; top: 87.0%; width: 19.8%; height: 44.0%; rotate: -11deg; }
+.s2 { left: 82%; top: 57%; width: 29%; height: 106%; rotate: 9deg; }
+.s3 { left: 8.0%; top: 98.2%; width: 8.2%; height: 22.0%; rotate: -10deg; }
+.s4 { left: 30.4%; top: 50.5%; width: 4.8%; height: 23.7%; rotate: 17deg; }
+.s5 { left: 40.1%; top: 20.5%; width: 6.0%; height: 30.5%; rotate: 12deg; }
+.s6 { left: 5.3%; top: 22.5%; width: 6.7%; height: 21.6%; rotate: -22deg; }
+.s7 { left: 53.5%; top: 22.5%; width: 9.5%; height: 27.3%; rotate: -18deg; }
+.s8 { left: 10.4%; top: 54.0%; width: 5.9%; height: 34.1%; rotate: -15deg; }
+.s9 { left: 65.6%; top: 44.0%; width: 3.2%; height: 34.5%; rotate: -22deg; }
+.s10 { left: 44.5%; top: 55.5%; width: 13.6%; height: 22.6%; rotate: 10deg; }
+.s11 { left: 53.3%; top: 102.5%; width: 20.4%; height: 26.7%; rotate: -9deg; }
+.s12 { left: 69.0%; top: 15.0%; width: 9.1%; height: 17.6%; rotate: 13deg; }
+.s13 { left: 93.0%; top: 22.5%; width: 5.1%; height: 28.6%; rotate: 18deg; }
+
+/* The source photos have different transparent margins.
+   These offsets let their visible parts fill each spot. */
+#item1 { width: min(100cqw, calc(100cqh * 461 / 410)); aspect-ratio: 461/410; }
+#item1 img { width: 128.2%; left: -13.9%; top: -1.0%; }
+#item2 { width: min(100cqw, calc(100cqh * 240 / 484)); aspect-ratio: 240/484; }
+#item2 img { width: 178.3%; left: -60.8%; top: -15.9%; }
+#item3 { width: min(100cqw, calc(100cqh * 192 / 206)); aspect-ratio: 192/206; }
+#item3 img { width: 225.5%; left: -60.4%; top: -84.0%; }
+#item4 { width: min(100cqw, calc(100cqh * 175 / 346)); aspect-ratio: 175/346; }
+#item4 img { width: 285.7%; left: -85.7%; top: -22.8%; }
+#item5 { width: min(100cqw, calc(100cqh * 224 / 456)); aspect-ratio: 224/456; }
+#item5 img { width: 223.2%; left: -61.6%; top: -2.6%; }
+#item6 { width: min(100cqw, calc(100cqh * 270 / 348)); aspect-ratio: 270/348; }
+#item6 img { width: 160.4%; left: -22.2%; top: -41.4%; }
+#item7 { width: min(100cqw, calc(100cqh * 206 / 237)); aspect-ratio: 206/237; }
+#item7 img { width: 210.2%; left: -42.2%; top: -71.7%; }
+#item8 { width: min(100cqw, calc(100cqh * 175 / 405)); aspect-ratio: 175/405; }
+#item8 img { width: 285.7%; left: -99.4%; top: -11.1%; }
+#item9 { width: min(100cqw, calc(100cqh * 108 / 466)); aspect-ratio: 108/466; }
+#item9 img { width: 463.0%; left: -181.5%; top: -4.1%; }
+#item10 { width: min(100cqw, calc(100cqh * 340 / 226)); aspect-ratio: 340/226; }
+#item10 img { width: 180.0%; left: -43.5%; top: -42.0%; }
+#item11 { width: min(100cqw, calc(100cqh * 1337 / 701)); aspect-ratio: 1337/701; }
+#item11 img { width: 112.2%; left: -7.6%; top: -71.2%; }
+#item12 { width: min(100cqw, calc(100cqh * 242 / 187)); aspect-ratio: 242/187; }
+#item12 img { width: 178.9%; left: -40.5%; top: -115.0%; }
+#item13 { width: min(100cqw, calc(100cqh * 232 / 521)); aspect-ratio: 232/521; }
+#item13 img { width: 118.5%; left: -3.9%; top: -6.7%; }
