@@ -7,10 +7,10 @@
   <title>Joshua Alvarez — Creative Portfolio</title>
   <meta name="description" content="Joshua Alvarez — music, design, media, and interactive experiences.">
   <link rel="icon" href="images/tinashe-star-logo-yellow.svg">
-  <link rel="stylesheet" href="collection.css?v=homepage-cyan-10">
+  <link rel="stylesheet" href="collection.css?v=project-navigation-11">
   <script src="projects.js?v=aligned-portfolio-3" defer></script>
   <script src="concert-gallery.js?v=1" defer></script>
-  <script src="collection.js?v=portfolio-only-9" defer></script>
+  <script src="collection.js?v=project-navigation-11" defer></script>
 </head>
 <body>
   <main class="flyer">
@@ -31,7 +31,7 @@
       </div>
       <div class="row">
         <button data-project="media" aria-label="Media"><b>M</b><span class="strip media-type">edia</span></button>
-        <span class="plus" aria-hidden="true">+</span>
+        <span class="plus" aria-hidden="true"></span>
         <button data-project="about" aria-label="About me"><b>A</b><span class="strip about-type">bout</span> <span class="strip about-two">me</span></button>
       </div>
       <div class="row">
@@ -56,6 +56,7 @@
   <!-- A single window can show one piece or the entire collection. -->
   <dialog aria-labelledby="window-title">
     <div class="bar">
+      <button id="section-back" type="button" aria-label="Back to home">Back</button>
       <span id="window-title">Joshua Alvarez</span>
       <button id="close" aria-label="Close project window" autofocus>×</button>
     </div>
@@ -207,10 +208,10 @@
       </article>
       <article id="case-study" class="info-panel" hidden></article>
     </div>
-    <div class="controls">
-      <button data-project="all">All projects</button>
-      <button id="next">Next interactive project</button>
-    </div>
+    <nav class="project-nav" aria-label="Browse portfolio projects" hidden>
+      <button id="previous-project" type="button" aria-label="Previous project">‹</button>
+      <button id="next-project" type="button" aria-label="Next project">›</button>
+    </nav>
   </dialog>
 </body>
 </html>
