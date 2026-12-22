@@ -45,7 +45,7 @@ const PROJECTS = [
     id:"electronic", title:"Electronic Music Wikibook", category:"Editorial", tags:["Editorial","Music","Typography"], period:"Parsons", thumb:"electronic-spread-1-hq.jpg", hero:"electronic-spread-1-hq.jpg", document:"electronic-music-complete.pdf",
     subtitle:"Exploring electronic music history through typography.",
     description:"I created this Wikibook for my typography course at Parsons, using typography and layout to reflect the rhythm and experimentation of electronic music. A structured column grid sits beside oversized, rotated letterforms, with fluorescent green accent type disrupting the reading pattern.",
-    role:"Editorial design and typographic composition",context:"Typography · Parsons",tools:"Editorial layout",
+    role:"Editorial design and typographic composition",context:"Typography · Parsons",tools:"Editorial layout, InDesign",
     images:[], groups:[
       {title:"Book spreads",layout:"one",images:[
         ["electronic-spread-2-hq.jpg","Origins"],
