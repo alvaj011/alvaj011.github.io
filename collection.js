@@ -116,7 +116,7 @@ function renderCase(id) {
     (p.hero ? '<a class="case-hero-original" href="design-assets/'+p.hero+'" target="_blank" rel="noopener"><img src="design-assets/'+p.hero+'" alt="'+p.title+' full artwork">View full-size artwork</a>' : '<img src="design-assets/'+p.thumb+'" alt="'+p.title+' selected artwork">')+
     '<p>'+p.description+'</p><dl class="bio-list"><div><dt>My role</dt><dd>'+p.role+'</dd></div><div><dt>Context</dt><dd>'+p.context+'</dd></div><div><dt>Focus / tools</dt><dd>'+p.tools+'</dd></div></dl>'+
     (p.document ? '<p class="case-study-actions"><a class="book-pdf-link" href="design-assets/'+p.document+'" target="_blank" rel="noopener">View complete book (PDF)</a></p>' : '')+
-    renderCaseGroups(p)+(p.notes ? '<p>'+p.notes+'</p>' : '')+'<a href="#portfolio">Back to portfolio</a>';
+    renderCaseGroups(p)+(p.notes ? '<p>'+p.notes+'</p>' : '')+(p.disclaimer ? '<p style="font-size:.9rem">'+p.disclaimer+'</p>' : '')+'<a href="#portfolio">Back to portfolio</a>';
   return true;
 }
 
