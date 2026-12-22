@@ -657,3 +657,25 @@ dialog .concert-clip:hover { background:#111; }
     margin-right: 4.65vw;
   }
 }
+
+/* Keep the archive artwork at its natural proportions in justified rows. */
+.design-grid { display: flex; flex-direction: column; gap: 1.15rem; }
+.design-grid .design-row { display: flex; align-items: flex-start; gap: 1.15rem; }
+.design-grid .design-row .design-card { flex: var(--art-ratio, 1) 1 0px; min-width: 0; }
+.design-grid .design-row .design-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: transparent;
+  margin: 0 0 .55rem;
+}
+.design-grid .design-row .design-card small { margin-bottom: 0; }
+@media (max-width: 650px) {
+  .design-grid, .design-grid .design-row { gap: .9rem; }
+  .design-grid .design-row { flex-direction: column; }
+  .design-grid .design-row .design-card { flex: auto; width: 100%; }
+}
+
+#tinashe > h2 { margin-bottom: .8rem; }
