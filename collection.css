@@ -716,11 +716,18 @@ dialog .work {
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  font-size: 2.45rem;
-  line-height: 1;
-  font-weight: 600;
+  padding: 0;
   flex: 0 0 auto;
 }
+.project-nav button::before {
+  content: "";
+  display: block;
+  width: .52rem;
+  height: .95rem;
+  background: currentColor;
+  clip-path: polygon(100% 0, 0 37%, 0 63%, 100% 100%, 100% 68%, 44% 50%, 100% 32%);
+}
+#next-project::before { transform: scaleX(-1); }
 @media (min-width: 64rem) {
   .project-nav:not([hidden]) {
     position: absolute;
