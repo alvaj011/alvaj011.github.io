@@ -62,9 +62,14 @@ function renderPortfolio() {
 }
 function renderDesign() {
   const ordered = orderedDesignProjects();
-  document.querySelector("#design-grid").innerHTML = ordered.map(p =>
-    '<a class="design-card'+(p.id === 'artdesign' ? ' wide' : '')+'" href="#case/'+p.id+'"><img loading="lazy" src="design-assets/'+p.thumb+'" alt="'+p.title+' artwork"><strong>'+p.title+'</strong><small>'+p.category+' · '+p.period+'</small></a>'
-  ).join('');
+  const rows = [];
+  for (let i = 0; i < ordered.length; i += 2) {
+    const cards = ordered.slice(i, i + 2).map(p =>
+      '<a class="design-card" style="--art-ratio:'+ (artworkRatios[p.id] || 1) +'" href="#case/'+p.id+'"><img loading="lazy" src="design-assets/'+p.thumb+'" alt="'+p.title+' artwork"><strong>'+p.title+'</strong><small>'+p.category+' · '+p.period+'</small></a>'
+    ).join('');
+    rows.push('<div class="design-row">'+cards+'</div>');
+  }
+  document.querySelector("#design-grid").innerHTML = rows.join('');
 }
 
 function renderCaseGroups(p) {
