@@ -62,7 +62,7 @@ const PROJECTS = [
     id:"manifesto", featured:true, title:"Manifesto Poster", category:"Typography", tags:["Typography"], period:"Parsons", thumb:"manifesto-thumb-hq.png", hero:"manifesto-original-hq.png",
     subtitle:"A typographic interpretation of Sister Corita Kent's rules.",
     description:"I created this poster for my typography course at Parsons, drawing on Rule 6 of Sister Corita Kent's manifesto, with a particular emphasis on <strong>THERE'S ONLY MAKE.</strong> The rule challenges the idea of success and failure in the creative process, encouraging experimentation instead. I translated this idea into oversized letterforms, overlapping text, and a bold blue-and-black palette.",
-    role:"Poster design and typography",context:"Core Typography · Parsons",tools:"Typographic composition",
+    role:"Poster design and typography",context:"Core Typography · Parsons",tools:"Typographic composition, InDesign",
     images:[],notes:""
   },
   {
