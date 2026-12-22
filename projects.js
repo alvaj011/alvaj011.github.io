@@ -61,9 +61,9 @@ const PROJECTS = [
   {
     id:"manifesto", featured:true, title:"Manifesto Poster", category:"Typography", tags:["Typography"], period:"Parsons", thumb:"manifesto-thumb-hq.png", hero:"manifesto-original-hq.png",
     subtitle:"A typographic interpretation of Sister Corita Kent's rules.",
-    description:"Inspired by Sister Corita Kent's art department rules, I designed a poster that reflects creative freedom and experimentation. Oversized letterforms, overlapping text, and a bold blue-and-black palette challenge the traditional reading order.",
+    description:"I based this poster on Rule 6 of Sister Corita Kent's manifesto, with a particular emphasis on <strong>THERE'S ONLY MAKE.</strong> The rule challenges the idea of success and failure in the creative process, encouraging experimentation instead. I translated this idea into oversized letterforms, overlapping text, and a bold blue-and-black palette.",
     role:"Poster design and typography",context:"Core Typography · Parsons",tools:"Typographic composition",
-    images:[],notes:"The composition invites the viewer to discover the text rather than read it in a fixed sequence."
+    images:[],notes:""
   },
   {
     id:"bulgari", featured:true, title:"Bulgari Design Competition", category:"Illustration", tags:["Illustration","Brand identity"], period:"FIT", thumb:"bulgari-kiss-me-original.jpg", hero:"bulgari-kiss-me-original.jpg",
