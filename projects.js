@@ -82,7 +82,7 @@ const PROJECTS = [
   {
     id:"artdesign", title:"Art & Design — Graduation Piece", category:"Illustration", tags:["Illustration","Design"], period:"2022", thumb:"art-and-design-graduation-hq.jpg", hero:"art-and-design-graduation-hq.jpg",
     subtitle:"My final illustration as a student at the High School of Art & Design.",
-    description:"I created this piece as my final work upon graduating from the High School of Art & Design in 2022. Three geometric shapes and primary colors bring together different creative disciplines, from fashion and photography to design, film and animation.",
+    description:"I created this illustration in Procreate as my final project at the High School of Art & Design in 2022. Using three geometric shapes and primary colors, I represented the different majors the school offers, from fashion and photography to design, film and animation, while celebrating the diverse identities of its creative community.",
     role:"Concept, digital illustration and visual composition",context:"High School of Art & Design · Graduation project, 2022",tools:"Procreate",
     images:[],notes:""
   },
