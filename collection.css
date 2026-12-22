@@ -678,7 +678,7 @@ dialog .concert-clip:hover { background:#111; }
 
 #tinashe > h2 { margin-bottom: .8rem; }
 #tinashe .screen { height: auto; max-height: none; background: transparent; }
-#tinashe > a + p { margin-top: 1.65rem; }
+#tinashe > a + p, #bag > a + p { margin-top: 1.65rem; }
 
 /* Keep the back control visible while the project content scrolls. */
 dialog[open] {
