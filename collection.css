@@ -230,7 +230,7 @@ article img { display: block; width: 100%; margin-bottom: .68rem; }
 .media-type{background:linear-gradient(#1d002c57,#1d002c57),url(images/kelela.png) 50% 32% / 142%;color:#ff70d3;}
 .about-type{background:linear-gradient(#14051a38,#14051a38),url(bag/photos/rochelle-jordan-cd.png) 54% 54% / 170%;color:#ff8ddf;}
 .about-two{background:linear-gradient(#180d0c22,#180d0c22),url(bag/photos/monchhichi.png) 50% 30% / 147%;color:#00fff2;}
-.social-type{background:linear-gradient(#fff2,#fff2),url(images/smiles.jpg) center 70% / 240%;color:#210044;}
+.social-type{background:linear-gradient(#fff2,#fff2),url(images/smiles.jpg) center 70% / 240%;color:#00fff2;}
 .contact-type{background:linear-gradient(#25031854,#25031854),url(images/tinashe-pic2.jpeg) 58% 44% / 170%;color:#dfff39;}
 .lighter{background-image:url(design-assets/concerts-thumb.jpg);background-position:53% 50%;background-size:cover}
 @media(max-aspect-ratio:4/5){.career-lineup{font-size:7.05vw;top:43%}.career-lineup .row{gap:.48em}.career-lineup .row:nth-child(2){gap:.25em}.career-lineup .row button{letter-spacing:.18em;}.squares{top:59%}}
@@ -332,7 +332,7 @@ article img { display: block; width: 100%; margin-bottom: .68rem; }
 .selected-grid .portfolio-tile.tall img { object-fit:contain; background:#111; }
 .featured-grid .portfolio-tile > div { min-height:120px; }
 .featured-grid .portfolio-tile h3 { font-size:clamp(1.7rem,3.4vw,3.2rem); }
-.social-type { background:linear-gradient(#15072477,#15072477),url(design-assets/b2b-poster-mockup-trimmed.jpg) center 43% / 100%; color:#ff9ce6; }
+.social-type { background:linear-gradient(#15072477,#15072477),url(design-assets/b2b-poster-mockup-trimmed.jpg) center 43% / 100%; color:#00fff2; }
 .plus { background:#dfff39; color:#111; }
 .lips { background:url(design-assets/sza-thumb.jpg) 43% 38% / 220%; }
 .squares span { background:url(design-assets/manifesto-thumb-hq.png) 25% 30% / 200%; }
