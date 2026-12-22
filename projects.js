@@ -42,10 +42,10 @@ const PROJECTS = [
     notes:"Unofficial concept redesign, created as a student project."
   },
   {
-    id:"electronic", title:"Electronic Music", category:"Editorial", tags:["Editorial","Music","Typography"], period:"Parsons", thumb:"electronic-spread-1-hq.jpg", hero:"electronic-spread-1-hq.jpg", document:"electronic-music-complete.pdf",
+    id:"electronic", title:"Electronic Music Wikibook", category:"Editorial", tags:["Editorial","Music","Typography"], period:"Parsons", thumb:"electronic-spread-1-hq.jpg", hero:"electronic-spread-1-hq.jpg", document:"electronic-music-complete.pdf",
     subtitle:"Exploring electronic music history through typography.",
-    description:"For an editorial book project I used typography and layout to reflect the rhythm and experimentation of electronic music. A structured column grid sits beside oversized, rotated letterforms, with fluorescent green accent type disrupting the reading pattern.",
-    role:"Editorial design and typographic composition",context:"Design Studies · Parsons",tools:"Editorial layout",
+    description:"I created this Wikibook for my typography course at Parsons, using typography and layout to reflect the rhythm and experimentation of electronic music. A structured column grid sits beside oversized, rotated letterforms, with fluorescent green accent type disrupting the reading pattern.",
+    role:"Editorial design and typographic composition",context:"Typography · Parsons",tools:"Editorial layout",
     images:[], groups:[
       {title:"Book spreads",layout:"one",images:[
         ["electronic-spread-2-hq.jpg","Origins"],
@@ -61,7 +61,7 @@ const PROJECTS = [
   {
     id:"manifesto", featured:true, title:"Manifesto Poster", category:"Typography", tags:["Typography"], period:"Parsons", thumb:"manifesto-thumb-hq.png", hero:"manifesto-original-hq.png",
     subtitle:"A typographic interpretation of Sister Corita Kent's rules.",
-    description:"I based this poster on Rule 6 of Sister Corita Kent's manifesto, with a particular emphasis on <strong>THERE'S ONLY MAKE.</strong> The rule challenges the idea of success and failure in the creative process, encouraging experimentation instead. I translated this idea into oversized letterforms, overlapping text, and a bold blue-and-black palette.",
+    description:"I created this poster for my typography course at Parsons, drawing on Rule 6 of Sister Corita Kent's manifesto, with a particular emphasis on <strong>THERE'S ONLY MAKE.</strong> The rule challenges the idea of success and failure in the creative process, encouraging experimentation instead. I translated this idea into oversized letterforms, overlapping text, and a bold blue-and-black palette.",
     role:"Poster design and typography",context:"Core Typography · Parsons",tools:"Typographic composition",
     images:[],notes:""
   },
