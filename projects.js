@@ -49,7 +49,7 @@ const PROJECTS = [
     images:[], groups:[
       {title:"Book spreads",layout:"one",images:[
         ["electronic-spread-2-hq.jpg","Origins"],
-        ["electronic-spread-3-hq.jpg","New music"],
+        ["electronic-spread-3-hq.jpg","Noises"],
         ["electronic-spread-4-hq.jpg","Expansion"],
         ["electronic-spread-5-hq.jpg","Turntablism"],
         ["electronic-spread-6-hq.jpg","Computer synthesizers"],
