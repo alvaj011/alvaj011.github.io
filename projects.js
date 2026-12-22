@@ -39,7 +39,7 @@ const PROJECTS = [
       {title:"Publication mockups",layout:"two",images:[["obsesion-gold-open-hq.webp","Gold edition, open"],["obsesion-gold-closed-hq.webp","Gold edition, cover"],["obsesion-red-closed-hq.webp","Red edition, cover"]]},
       {title:"Identity system",layout:"one",images:[["obsesion-identity.jpg","Original identity and conceptual redesign"]]}
     ],
-    notes:"Unofficial concept redesign, created as a student project."
+    disclaimer:"Independent student concept. Not affiliated with or commissioned by Kali Uchis."
   },
   {
     id:"electronic", title:"Electronic Music Wikibook", category:"Editorial", tags:["Editorial","Music","Typography"], period:"Parsons", thumb:"electronic-spread-1-hq.jpg", hero:"electronic-spread-1-hq.jpg", document:"electronic-music-complete.pdf",
