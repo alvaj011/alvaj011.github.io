@@ -32,7 +32,7 @@ const PROJECTS = [
     id:"obsesion", title:"Obsesión", category:"Art direction", tags:["Brand identity","Editorial","Music"], period:"FIT", thumb:"obsesion-thumb-hq.webp", hero:"obsesion-red-open-hq.webp",
     subtitle:"A conceptual visual rebrand of Kali Uchis's Obsesión.",
     description:"I reimagined the identity for Obsesión through a refreshed logo system, editorial covers, spreads, and advertising mockups. My approach centered on the brand's existing sensuality, confidence and Latin-inspired aesthetic, translated into a new visual language.",
-    role:"Art direction, branding and editorial design",context:"Independent academic concept · FIT",tools:"Illustrator",
+    role:"Art direction, branding and editorial design",context:"Independent academic concept · FIT",tools:"Illustrator, Photoshop, InDesign",
     images:[], groups:[
       {title:"Editorial covers",layout:"two covers",images:[["obsesion-cover-red-original.png","Red cover"],["obsesion-cover-gold-original.png","Gold cover"]]},
       {title:"Editorial spreads",layout:"two",images:[["obsesion-spread-gold-hq.webp","Levanta Cola — gold spread"],["obsesion-spread-pink-hq.webp","Levanta Cola — pink spread"]]},
