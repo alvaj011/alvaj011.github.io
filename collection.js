@@ -52,7 +52,7 @@ function portfolioRows(items, render) {
 }
 function renderPortfolio() {
   const interaction = {
-    tinashe: '<a class="portfolio-tile hot" href="#tinashe"><img src="images/tinashe-popstar-thumbnail.jpg" alt="Tinashe interactive tour poster"><div><h3>Tinashe</h3><span>Interactive poster</span></div></a>',
+    tinashe: '<a class="portfolio-tile hot" href="#tinashe"><img src="images/tinashe-popstar-thumbnail.jpg" alt="Tinashe interactive tour poster"><div><h3>Tinashe: A Night With a Popstar</h3><span>Interactive poster</span></div></a>',
     bag: '<a class="portfolio-tile acid" href="#bag"><img src="images/bag-remix.jpg" alt="Interactive bag poster, arranged over the city skyline"><div><h3>What’s in My Bag?</h3><span>Interactive self-portrait</span></div></a>'
   };
   const first = ["tinashe", "concerts", "bag", "b2b", "obsesion", "manifesto"];
@@ -60,18 +60,6 @@ function renderPortfolio() {
   document.querySelector("#featured-grid").innerHTML = portfolioRows(first, id => interaction[id] || portfolioTile(PROJECTS.find(p => p.id === id)));
   document.querySelector("#selected-grid").innerHTML = portfolioRows(remaining.map(p => p.id), id => portfolioTile(remaining.find(p => p.id === id)));
 }
-function renderDesign() {
-  const ordered = orderedDesignProjects();
-  const rows = [];
-  for (let i = 0; i < ordered.length; i += 2) {
-    const cards = ordered.slice(i, i + 2).map(p =>
-      '<a class="design-card" style="--art-ratio:'+ (artworkRatios[p.id] || 1) +'" href="#case/'+p.id+'"><img loading="lazy" src="design-assets/'+p.thumb+'" alt="'+p.title+' artwork"><strong>'+p.title+'</strong><small>'+p.category+' · '+p.period+'</small></a>'
-    ).join('');
-    rows.push('<div class="design-row">'+cards+'</div>');
-  }
-  document.querySelector("#design-grid").innerHTML = rows.join('');
-}
-
 function renderCaseGroups(p) {
   if (p.groups) {
     return p.groups.map(group =>
@@ -85,7 +73,7 @@ function renderCaseGroups(p) {
 
 function renderCase(id) {
   const p = PROJECTS.find(item => item.id === id && !item.hidden);
-  if (!p) { location.hash = "#design"; return false; }
+  if (!p) { location.hash = "#portfolio"; return false; }
   document.querySelector("#case-study").innerHTML =
     '<a href="#portfolio">Back to portfolio</a><h2 style="margin-top:1rem">'+p.title+'</h2><p class="lead">'+p.subtitle+'</p>'+
     (p.hero ? '<a class="case-hero-original" href="design-assets/'+p.hero+'" target="_blank" rel="noopener"><img src="design-assets/'+p.hero+'" alt="'+p.title+' full artwork">View full-size artwork</a>' : '<img src="design-assets/'+p.thumb+'" alt="'+p.title+' selected artwork">')+
@@ -98,6 +86,11 @@ function renderCase(id) {
 function navigate() {
   const hash = location.hash.slice(1) || "home";
   routing = true;
+  if (hash === "design") {
+    routing = false;
+    location.hash = "#portfolio";
+    return;
+  }
   if (hash === "home") {
     setConcertsActive(false);
     panel.classList.remove("media-mode");
@@ -117,7 +110,6 @@ function navigate() {
     return;
   }
   if (caseRoute && !renderCase(hash.slice(5))) { routing = false; return; }
-  if (hash === "design") renderDesign();
   if (showAll) renderPortfolio();
   intro.hidden = !showAll;
   works.forEach((w, i) => {
@@ -126,8 +118,8 @@ function navigate() {
   pages.forEach(p => p.hidden = showAll || isWork || p.id !== info);
   if (isWork) current = foundWork;
   controls.hidden = !isWork;
-  title.textContent = showAll ? "Portfolio" : isWork ? "Joshua Alvarez" : caseRoute ? "Design archive" : info === "about" ? "About me" : info === "design" ? "Design archive" : info === "media" ? "Media" : info === "contact" ? "Contact" : "Socials";
-  setActive(showAll || isWork || caseRoute || hash === "design" ? "portfolio" : hash);
+  title.textContent = showAll || isWork || caseRoute ? "Portfolio" : info === "about" ? "About me" : info === "media" ? "Media" : info === "contact" ? "Contact" : "Socials";
+  setActive(showAll || isWork || caseRoute ? "portfolio" : hash);
   panel.classList.toggle("media-mode", hash === "media");
   if (!panel.open) panel.showModal();
   setConcertsActive(hash === "media");
