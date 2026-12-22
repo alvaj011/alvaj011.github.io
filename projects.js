@@ -70,7 +70,7 @@ const PROJECTS = [
     subtitle:"Finalist illustration exploring fragrance and glamour.",
     description:"Created in Procreate for a Bulgari design contest, the illustration was selected as a finalist. Inspired by my mother and her connection to fragrance, the piece explores confidence, femininity, and timeless glamour through warm Italian sunset tones and 1950s Hollywood references.",
     role:"Concept and digital illustration",context:"Design competition · Finalist",tools:"Procreate",
-    images:[["bulgari.jpg","Finalist illustration and project statement"]],notes:"A personal story translated into a brand-focused visual concept."
+    images:[],notes:""
   },
   {
     id:"avatara", featured:true, title:"SZA — Hit Different", category:"Illustration", tags:["Illustration","Music"], period:"Personal", thumb:"sza-original-hq.jpg", hero:"sza-original-hq.jpg",
