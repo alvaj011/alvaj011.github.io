@@ -21,7 +21,7 @@ const PROJECTS = [
     id:"b2b", title:"B2B Records", category:"Brand identity", tags:["Brand identity","Music","Social"], period:"FIT", thumb:"b2b-poster-mockup-trimmed.jpg", hero:"b2b-poster-mockup-trimmed.jpg",
     subtitle:"A conceptual record label, imagined across formats.",
     description:"B2B Records is a conceptual label identity exploring how a music brand could hold different artists within one distinctive visual system. I developed the logo and monograms, designed artist posters and translated the identity into environmental and social media applications.",
-    role:"Concept, identity design, posters, social and mockups",context:"Conceptual academic project · FIT",tools:"Graphic design and art direction",
+    role:"Concept, identity design, posters, social and mockups",context:"Conceptual academic project · FIT",tools:"Graphic design and art direction, InDesign, Photoshop",
     images:[], groups:[
       {title:"Artist campaign posters",layout:"three",images:[["b2b-tinashe-poster-hq.jpg","Tinashe"],["b2b-josh-levi-poster-hq.webp","Josh Levi"],["b2b-yves-poster-hq.webp","Yves"]]},
       {title:"Identity and social concepts",layout:"two",images:[["b2b-identity.jpg","Logo and monogram system"],["b2b-social.jpg","Social media advertising concepts"]]}
