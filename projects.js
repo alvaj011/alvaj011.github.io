@@ -77,7 +77,7 @@ const PROJECTS = [
     subtitle:"A hand-drawn colored-pencil portrait inspired by a music video.",
     description:"A personal, hand-drawn portrait inspired by the visuals of SZA's music video for Hit Different. I created the illustration using colored pencils, bringing my interest in artist imagery and music into a traditional medium.",
     role:"Traditional hand-drawn illustration",context:"Independent artwork",tools:"Colored pencils",
-    images:[],notes:"Personal fan artwork, not commissioned."
+    images:[],disclaimer:"Independent fan artwork. Not affiliated with or commissioned by SZA."
   },
   {
     id:"artdesign", title:"Art & Design — Graduation Piece", category:"Illustration", tags:["Illustration","Design"], period:"2022", thumb:"art-and-design-graduation-hq.jpg", hero:"art-and-design-graduation-hq.jpg",
