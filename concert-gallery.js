@@ -1,8 +1,9 @@
 // Only load and run concert previews when the media panel is open and in view.
 // The clips always loop silently until a visitor chooses to listen.
-const concertPanel = document.querySelector("dialog");
+const concertPanel = document.querySelector("dialog .work");
 const concertCards = [...document.querySelectorAll(".concert-clip")];
 const concertVisible = new Set();
+const minVisible = 0.15;
 const concertMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let concertsActive = false;
 let audibleConcert = null;
@@ -23,7 +24,7 @@ function setSoundLabel(card, label, pressed) {
   card.setAttribute("aria-pressed", String(pressed));
 }
 function playSilent(card) {
-  if (!concertsActive || !concertVisible.has(card) || concertMotion.matches || audibleConcert === card) return;
+  if (!concertsActive || document.hidden || !concertVisible.has(card) || concertMotion.matches || audibleConcert === card) return;
   const v = primeConcert(card);
   v.muted = true;
   v.play().catch(() => {});
@@ -38,7 +39,7 @@ function silenceConcert(card, resume = true) {
   if (resume) playSilent(card);
 }
 async function listenToConcert(card) {
-  if (!concertsActive) return;
+  if (!concertsActive || document.hidden || !concertVisible.has(card)) return;
   if (audibleConcert && audibleConcert !== card) silenceConcert(audibleConcert);
   const attempt = ++soundAttempt;
   const v = primeConcert(card);
@@ -60,7 +61,7 @@ async function listenToConcert(card) {
 const concertObserver = new IntersectionObserver(entries => {
   for (const entry of entries) {
     const card = entry.target;
-    if (entry.isIntersecting && concertsActive) {
+    if (entry.isIntersecting && entry.intersectionRatio >= minVisible && concertsActive) {
       concertVisible.add(card);
       playSilent(card);
     } else {
@@ -69,7 +70,7 @@ const concertObserver = new IntersectionObserver(entries => {
       concertVideo(card).pause();
     }
   }
-}, {root:concertPanel, threshold:0.12});
+}, {root:concertPanel, threshold:[0, minVisible]});
 
 function setConcertsActive(active) {
   if (concertsActive === active) return;

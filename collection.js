@@ -56,7 +56,7 @@ function portfolioRows(items, render) {
 function renderPortfolio() {
   const interaction = {
     tinashe: '<a class="portfolio-tile hot" href="#tinashe"><img src="images/tinashe-popstar-thumbnail.jpg" alt="Tinashe interactive tour poster"><div><h3>Tinashe: A Night With a Popstar</h3><span>Interactive poster</span></div></a>',
-    bag: '<a class="portfolio-tile acid" href="#bag"><img src="images/bag-remix.jpg" alt="Interactive bag poster, arranged over the city skyline"><div><h3>What’s in My Bag?</h3><span>Interactive self-portrait</span></div></a>'
+    bag: '<a class="portfolio-tile acid" href="#bag"><img src="images/bag-smiley-portfolio.jpg" alt="Interactive bag poster, arranged over the city skyline"><div><h3>What’s in My Bag?</h3><span>Interactive self-portrait</span></div></a>'
   };
   const first = featuredOrder;
   const remaining = orderedDesignProjects().filter(p => !first.includes(p.id));

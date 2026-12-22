@@ -379,7 +379,7 @@ article img { display: block; width: 100%; margin-bottom: .68rem; }
 /* Homepage collage — artwork rectangles and a changing pixel accent. */
 .lighter { background: transparent url(design-assets/concerts-front-cover.jpg) center / contain no-repeat; }
 .eyes { background: url(design-assets/sza-original-hq.jpg) center 40% / cover; filter:none; aspect-ratio:1.65; }
-.featured-scrap { background: #111 url(images/tinashe-popstar-thumbnail.jpg) center / contain no-repeat; aspect-ratio:1.46; }
+.featured-scrap { background: transparent url(images/tinashe-popstar-thumbnail.jpg) center / cover no-repeat; aspect-ratio:2047 / 1158; }
 .squares span, .squares span:nth-child(2), .squares span:last-child {
   background: #ed81ee;
   animation: pixel-colors 12s steps(1,end) infinite;
@@ -617,7 +617,7 @@ dialog .concert-clip:hover { background:#111; }
     grid-column: 6 / 13;
     justify-self: end;
     width: 53vw;
-    height: 36.3vw;
+    height: 29.98vw;
     margin: 0 4vw 1.5rem 0;
   }
   .flyer .featured-scrap span { font-size: clamp(.65rem, 2.8vw, .85rem); }
@@ -773,3 +773,11 @@ dialog .work {
 }
 .career-lineup .plus::before { width: .51em; height: .071em; }
 .career-lineup .plus::after { width: .071em; height: .51em; }
+
+/* Small artist credits alongside the sound label, without obscuring the clips. */
+.concert-meta { position:absolute; left:.4rem; right:.4rem; bottom:.4rem; z-index:2; display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:3px; pointer-events:none; }
+.concert-artist { display:block; min-width:0; max-width:100%; color:#ddff38; background:#111c; padding:.28rem .35rem; font-size:clamp(10px,.75vw,11px); font-weight:600; line-height:1.15; text-align:left; overflow-wrap:normal; }
+.concert-meta .concert-sound { position:static; margin-left:auto; font-size:clamp(9px,.72vw,10px); padding:.28rem .35rem; white-space:nowrap; }
+.media-tiktok-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.15rem .65rem; background:#111; padding:.55rem 1.05rem; }
+#media .media-tiktok-heading .gallery-heading { padding:0; }
+.media-recognition { color:#ddff38; font-size:clamp(10px,.8vw,12px); font-weight:600; line-height:1.2; }
