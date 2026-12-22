@@ -84,6 +84,6 @@ const PROJECTS = [
     subtitle:"My final illustration as a student at the High School of Art & Design.",
     description:"I created this piece as my final work upon graduating from the High School of Art & Design in 2022. Three geometric shapes and primary colors bring together different creative disciplines, from fashion and photography to design, film and animation.",
     role:"Concept, digital illustration and visual composition",context:"High School of Art & Design · Graduation project, 2022",tools:"Procreate",
-    images:[],notes:"An early expression of my interest in multidisciplinary creative work."
+    images:[],notes:""
   },
 ];
