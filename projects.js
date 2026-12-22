@@ -2,7 +2,7 @@ const PROJECTS = [
   {
     id:"concerts", title:"Concerts I Have Been To", category:"Editorial", tags:["Editorial","Music"], period:"FIT", thumb:"concerts-front-cover.jpg", hero:"concerts-book-mockup.jpg", document:"concerts-complete-book.pdf",
     subtitle:"A love letter to the live music experience.",
-    description:"A self-directed-in-spirit editorial project about the concerts that shaped my relationship with music. Combining original memories, artist imagery, expressive typography and personal memorabilia, I built a visual archive of the feelings that stay with you after a show.",
+    description:"A self-directed-in-spirit editorial project about the concerts that shaped my relationship with music. Combining original memories, artist imagery, expressive typography and personal memorabilia, I built a visual archive of the feelings that stay with you after a show. The layouts change from artist to artist, letting each concert have its own visual language while keeping the publication connected through a consistent editorial voice.",
     role:"Concept, design, typography and layout", context:"Academic editorial project · FIT", tools:"Photoshop, Illustrator, InDesign",
     images:[], groups:[
       {title:"Publication mockup",layout:"one",images:[["concerts-cover-and-ariana-mockup.jpg","Front cover and Ariana Grande spread"]]},
@@ -15,7 +15,7 @@ const PROJECTS = [
         ["concerts-spread-6-hq.jpg","Beyoncé"]
       ]}
     ],
-    notes:"The layouts change from artist to artist, letting each concert have its own visual language while keeping the publication connected through a consistent editorial voice."
+    notes:""
   },
   {
     id:"b2b", title:"B2B Records", category:"Brand identity", tags:["Brand identity","Music","Social"], period:"FIT", thumb:"b2b-poster-mockup-trimmed.jpg", hero:"b2b-poster-mockup-trimmed.jpg",
