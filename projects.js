@@ -69,7 +69,7 @@ const PROJECTS = [
     id:"bulgari", featured:true, title:"Bulgari Design Competition", category:"Illustration", tags:["Illustration","Brand identity"], period:"FIT", thumb:"bulgari-kiss-me-original.jpg", hero:"bulgari-kiss-me-original.jpg",
     subtitle:"Finalist illustration exploring fragrance and glamour.",
     description:"Created in Procreate for a Bulgari design contest, the illustration was selected as a finalist. Inspired by my mother and her connection to fragrance, the piece explores confidence, femininity, and timeless glamour through warm Italian sunset tones and 1950s Hollywood references.",
-    role:"Concept and digital illustration",context:"Design competition · Finalist",tools:"Procreate",
+    role:"Concept and digital illustration",context:"Design competition · Finalist",tools:"Procreate, Photoshop",
     images:[],notes:""
   },
   {
