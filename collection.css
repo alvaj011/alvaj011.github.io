@@ -254,10 +254,9 @@ article img { display: block; width: 100%; margin-bottom: .68rem; }
 .featured-scrap span { position:absolute; right:0; bottom:0; color:var(--cobalt); background:var(--acid); font-size:clamp(.7rem,1.3vw,1rem); padding:.2em .45em; text-align:right; }
 .featured-scrap:hover span { background:white; }
 #portfolio-intro { padding:0; border-bottom:0; }
-.portfolio-banner{display:grid;grid-template-columns: 1.2fr 1fr;gap:.75rem 1.5rem;align-items:end;padding:clamp(1.2rem,3.4vw,2.5rem);background:var(--cobalt);color:white;}
+.portfolio-banner{display:grid;grid-template-columns:1fr;gap:.75rem 1.5rem;align-items:end;padding:clamp(1.2rem,3.4vw,2.5rem);background:var(--cobalt);color:white;}
 .portfolio-banner h2{font-weight:750;font-size:clamp(3.2rem,8.1vw,7rem);letter-spacing:-.09em;line-height:.83;grid-column:1/-1;}
 .portfolio-banner p{margin:0;line-height:1.2;font-size:clamp(1rem,1.75vw,1.4rem);}
-.portfolio-banner .archive-link { padding:.5rem .85rem;margin-left:auto;align-self:end;color:#111;background:var(--acid);border:0;font-weight:650;font-size:.98rem;text-decoration:none; }
 .portfolio-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px; background:#111; border-top:2px solid #111; }
 .portfolio-tile { display:flex; flex-direction:column; min-width:0; background:white; color:#111; text-decoration:none; }
 .portfolio-tile img{margin:0;width:100%;aspect-ratio:1.5;object-fit:cover;background:#eee;}
@@ -288,7 +287,6 @@ article img { display: block; width: 100%; margin-bottom: .68rem; }
 }
 @media(max-width:520px){
  .portfolio-banner{grid-template-columns:1fr;padding:1.25rem}
- .portfolio-banner .archive-link{margin:0;justify-self:start}
  .portfolio-tile > div{padding:.8rem;min-height:98px}
  .portfolio-tile h3{font-size:1.5rem}
  .portfolio-tile span{font-size:.8rem}
