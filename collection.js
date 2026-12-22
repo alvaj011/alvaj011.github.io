@@ -1,11 +1,14 @@
 const panel = document.querySelector("dialog");
 const works = Array.from(document.querySelectorAll("[data-work]"));
 const pages = Array.from(document.querySelectorAll(".info-panel"));
-const next = document.querySelector("#next");
+const projectNav = document.querySelector(".project-nav");
+const previousProject = document.querySelector("#previous-project");
+const nextProject = document.querySelector("#next-project");
+const sectionBack = document.querySelector("#section-back");
+const workScroll = document.querySelector(".work");
 const title = document.querySelector("#window-title");
 const intro = document.querySelector("#portfolio-intro");
-const controls = document.querySelector(".controls");
-let current = 0;
+const featuredOrder = ["tinashe", "concerts", "bag", "b2b", "obsesion", "manifesto"];
 let routing = false;
 
 function setActive(name) {
@@ -55,10 +58,44 @@ function renderPortfolio() {
     tinashe: '<a class="portfolio-tile hot" href="#tinashe"><img src="images/tinashe-popstar-thumbnail.jpg" alt="Tinashe interactive tour poster"><div><h3>Tinashe: A Night With a Popstar</h3><span>Interactive poster</span></div></a>',
     bag: '<a class="portfolio-tile acid" href="#bag"><img src="images/bag-remix.jpg" alt="Interactive bag poster, arranged over the city skyline"><div><h3>What’s in My Bag?</h3><span>Interactive self-portrait</span></div></a>'
   };
-  const first = ["tinashe", "concerts", "bag", "b2b", "obsesion", "manifesto"];
+  const first = featuredOrder;
   const remaining = orderedDesignProjects().filter(p => !first.includes(p.id));
   document.querySelector("#featured-grid").innerHTML = portfolioRows(first, id => interaction[id] || portfolioTile(PROJECTS.find(p => p.id === id)));
   document.querySelector("#selected-grid").innerHTML = portfolioRows(remaining.map(p => p.id), id => portfolioTile(remaining.find(p => p.id === id)));
+}
+function projectOrder() {
+  return [...featuredOrder, ...orderedDesignProjects().filter(p => !featuredOrder.includes(p.id)).map(p => p.id)];
+}
+function projectRoute(id) {
+  return id === "tinashe" || id === "bag" ? id : "case/" + id;
+}
+function projectTitle(id) {
+  if (id === "tinashe") return "Tinashe: A Night With a Popstar";
+  if (id === "bag") return "What’s in My Bag?";
+  return PROJECTS.find(p => p.id === id)?.title || "Project";
+}
+function relativeProject(offset) {
+  const order = projectOrder();
+  const currentIndex = order.findIndex(id => projectRoute(id) === location.hash.slice(1));
+  if (currentIndex < 0) return null;
+  return order[(currentIndex + offset + order.length) % order.length];
+}
+function stepProject(offset) {
+  const id = relativeProject(offset);
+  if (id) location.hash = "#" + projectRoute(id);
+}
+function updateProjectControls(isProject) {
+  projectNav.hidden = !isProject;
+  sectionBack.setAttribute("aria-label", isProject ? "Back to portfolio" : "Back to home");
+  sectionBack.title = isProject ? "Back to portfolio" : "Back to home";
+  sectionBack.dataset.destination = isProject ? "portfolio" : "home";
+  if (!isProject) return;
+  const previousLabel = "Previous project: " + projectTitle(relativeProject(-1));
+  const nextLabel = "Next project: " + projectTitle(relativeProject(1));
+  previousProject.setAttribute("aria-label", previousLabel);
+  previousProject.title = previousLabel;
+  nextProject.setAttribute("aria-label", nextLabel);
+  nextProject.title = nextLabel;
 }
 function renderCaseGroups(p) {
   if (p.groups) {
@@ -116,23 +153,25 @@ function navigate() {
     w.hidden = showAll || i !== foundWork;
   });
   pages.forEach(p => p.hidden = showAll || isWork || p.id !== info);
-  if (isWork) current = foundWork;
-  controls.hidden = !isWork;
+  updateProjectControls(isWork || caseRoute);
   title.textContent = showAll || isWork || caseRoute ? "Portfolio" : info === "about" ? "About me" : info === "media" ? "Media" : info === "contact" ? "Contact" : "Socials";
   setActive(showAll || isWork || caseRoute ? "portfolio" : hash);
   panel.classList.toggle("media-mode", hash === "media");
   if (!panel.open) panel.showModal();
   setConcertsActive(hash === "media");
-  document.querySelector("#close").focus({ preventScroll: true });
-  panel.scrollTop = 0;
-  requestAnimationFrame(() => { if (panel.open && location.hash.slice(1) === hash) panel.scrollTop = 0; });
+  const focusTarget = projectNav.contains(document.activeElement) && !projectNav.hidden ? document.activeElement : sectionBack;
+  focusTarget.focus({ preventScroll: true });
+  workScroll.scrollTop = 0;
+  requestAnimationFrame(() => { if (panel.open && location.hash.slice(1) === hash) workScroll.scrollTop = 0; });
   routing = false;
 }
 function openProject(name) { location.hash = name === "all" ? "#portfolio" : "#" + name; }
 for (const button of document.querySelectorAll("[data-project]")) {
   button.onclick = () => openProject(button.dataset.project);
 }
-next.onclick = () => { current = (current + 1) % works.length; openProject(works[current].id); };
+sectionBack.onclick = () => { location.hash = "#" + sectionBack.dataset.destination; };
+previousProject.onclick = () => stepProject(-1);
+nextProject.onclick = () => stepProject(1);
 document.querySelector("#close").onclick = () => { location.hash = "#home"; };
 panel.addEventListener("cancel", event => { event.preventDefault(); location.hash = "#home"; });
 panel.addEventListener("close", () => { if (!routing && location.hash !== "#home") location.hash = "#home"; });
